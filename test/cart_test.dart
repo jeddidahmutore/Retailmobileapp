@@ -34,7 +34,9 @@ void main() {
       cart.add(byId('g2'));
       expect(cart.delivery, CartController.deliveryFee);
       expect(cart.total, closeTo(4.2 + 3, 1e-9));
-      cart.add(byId('f1'), size: '8');
+      cart.add(byId('f1'), size: '8'); // 49.20, still just under
+      expect(cart.delivery, CartController.deliveryFee);
+      cart.add(byId('g2')); // 53.40
       expect(cart.subtotal, greaterThanOrEqualTo(50));
       expect(cart.delivery, 0);
     });
