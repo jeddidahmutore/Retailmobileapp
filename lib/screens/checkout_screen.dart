@@ -26,7 +26,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController(text: 'Tendai Moyo');
   final _phone = TextEditingController(text: '0771234567');
-  final _address = TextEditingController(text: '148 Herbert Chitepo Street');
+  final _address = TextEditingController(text: '12 Aerodrome Road');
   String city = cities.first;
   String payment = paymentMethods.first;
   bool placing = false;

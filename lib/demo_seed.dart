@@ -19,7 +19,7 @@ void seedDemo(CartController cart, OrderController orders) {
       id: id,
       customer: 'Tendai Moyo',
       phone: '0771234567',
-      address: '148 Herbert Chitepo Street',
+      address: '12 Aerodrome Road',
       city: 'Mutare',
       payment: payment,
       placedAt: now.subtract(Duration(days: daysAgo, hours: 3)),
