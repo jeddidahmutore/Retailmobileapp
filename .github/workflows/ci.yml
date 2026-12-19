@@ -1,0 +1,23 @@
+name: CI
+
+# The repository holds only the project configuration (no lib/ folder yet),
+# so CI checks that the dependencies resolve and the project analyses cleanly.
+# Add test, web build and screenshot steps once app code is committed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  app:
+    name: Flutter project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings

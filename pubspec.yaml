@@ -1,5 +1,5 @@
 name: firefire
-description: "A new Flutter project."
+description: "Empty Flutter project scaffold (firefire) set up with Firebase, Cloud Firestore and GetX. No app source code yet."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
