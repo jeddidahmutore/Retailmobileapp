@@ -11,7 +11,7 @@ class SummaryRow extends StatelessWidget {
     final style = TextStyle(fontSize: bold ? 18 : 15, fontWeight: bold ? FontWeight.w800 : FontWeight.w500);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Row(children: [Text(label, style: style), const Spacer(), Text(value, style: style)]),
+      child: Row(children: [Expanded(child: Text(label, style: style)), const SizedBox(width: 8), Text(value, style: style)]),
     );
   }
 }

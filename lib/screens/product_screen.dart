@@ -47,19 +47,16 @@ class _ProductScreenState extends State<ProductScreen> {
           Row(children: [
             const Icon(Icons.star_rounded, color: Brand.gold, size: 20),
             Text(' ${product.rating}', style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text('  ${product.reviews} reviews', style: const TextStyle(color: Colors.black54)),
-            const Spacer(),
+            Expanded(child: Text('  ${product.reviews} reviews', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.black54))),
             Text(product.stock <= 5 ? 'Only ${product.stock} left' : 'In stock',
                 style: TextStyle(color: product.stock <= 5 ? const Color(0xFFD92D20) : Brand.green, fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 12),
-          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.end, children: [
             Text(money.format(product.price), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Brand.green)),
             if (product.onSale) ...[
-              const SizedBox(width: 10),
               Text(money.format(product.oldPrice),
                   style: const TextStyle(fontSize: 16, color: Colors.black45, decoration: TextDecoration.lineThrough)),
-              const SizedBox(width: 8),
               Text('Save ${product.discountPercent}%', style: const TextStyle(color: Color(0xFFD92D20), fontWeight: FontWeight.w700)),
             ],
           ]),

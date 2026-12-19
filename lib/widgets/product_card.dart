@@ -39,16 +39,17 @@ class ProductCard extends StatelessWidget {
               const SizedBox(height: 2),
               Row(children: [
                 const Icon(Icons.star_rounded, size: 15, color: Brand.gold),
-                Text(' ${product.rating}  (${product.reviews})', style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                Flexible(
+                  child: Text(' ${product.rating}  (${product.reviews})',
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                ),
               ]),
               const SizedBox(height: 4),
-              Row(children: [
+              Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 Text(money.format(product.price), style: const TextStyle(fontWeight: FontWeight.w800, color: Brand.green)),
-                if (product.onSale) ...[
-                  const SizedBox(width: 6),
+                if (product.onSale)
                   Text(money.format(product.oldPrice),
                       style: TextStyle(fontSize: 12, color: Colors.grey.shade500, decoration: TextDecoration.lineThrough)),
-                ],
               ]),
             ]),
           ),
