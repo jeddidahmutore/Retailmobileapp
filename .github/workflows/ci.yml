@@ -1,23 +1,43 @@
 name: CI
 
-# The repository holds only the project configuration (no lib/ folder yet),
-# so CI checks that the dependencies resolve and the project analyses cleanly.
-# Add test, web build and screenshot steps once app code is committed.
-
 on:
   push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   app:
-    name: Flutter project
+    name: Flutter app
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+      - name: Add web platform files
+        run: |
+          flutter create --platforms=web,android --project-name musika --org zw.co.musika .
+          git checkout -- test 2>/dev/null || true
+          git clean -fdq test
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build web --release
+      - name: Screenshots of every page
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8080 --directory build/web &
+          sleep 2
+          mkdir -p docs/screenshots
+          node tool/screenshots.mjs http://localhost:8080 docs/screenshots
+      - name: Commit refreshed screenshots
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots web android
+          git diff --cached --quiet || (git commit -m "Update screenshots and platform files [skip ci]" && git push)
